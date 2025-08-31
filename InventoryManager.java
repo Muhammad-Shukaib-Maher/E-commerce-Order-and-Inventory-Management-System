@@ -88,11 +88,11 @@ public class InventoryManager {
     public boolean recordSale(int productId, int quantity) {
         Product p = inventory.get(productId);
         if (p == null) {
-            System.out.println("❌ Product not found (id=" + productId + ")");
+            System.out.println("Product not found (id=" + productId + ")");
             return false;
         }
         if (!p.sell(quantity)) {
-            System.out.println("❌ Insufficient stock for " + p.getName());
+            System.out.println("Insufficient stock for " + p.getName());
             return false;
         }
 
@@ -111,7 +111,7 @@ public class InventoryManager {
 
 
     public void showAllProducts() {
-        System.out.println("\n📦 Available Products:");
+        System.out.println("\nAvailable Products:");
         if (inventory.isEmpty()) {
             System.out.println("No products in inventory.");
             return;
@@ -124,7 +124,7 @@ public class InventoryManager {
 
     public void showInventoryStats() {
         int currentStockLeft = inventory.values().stream().mapToInt(Product::getStock).sum();
-        System.out.println("\n📊 Inventory Report:");
+        System.out.println("\nInventory Report:");
         System.out.println("Total Purchased Stock (added): " + totalPurchased);
         System.out.println("Total Sold Stock: " + totalSold);
         System.out.println("Current Stock Left (sum of all products): " + currentStockLeft);
@@ -138,7 +138,7 @@ public class InventoryManager {
         }
         Map.Entry<Integer, Integer> top = topSellers.peek();
         Product p = inventory.get(top.getKey());
-        System.out.println("🔥 Top Seller: " + p.getName() + " | Sales: " + top.getValue());
+        System.out.println("Top Seller: " + p.getName() + " | Sales: " + top.getValue());
     }
 
 
@@ -154,7 +154,7 @@ public class InventoryManager {
 
 
     public void showSalesReport() {
-        System.out.println("\n📈 Sales Report (per product):");
+        System.out.println("\nSales Report (per product):");
         if (inventory.isEmpty()) {
             System.out.println("No products.");
             return;

@@ -12,7 +12,7 @@ public class DiscountManager {
         if (code == null || code.isEmpty()) return cartTotal;
         Discount d = coupons.get(code);
         if (d == null) {
-            System.out.println("❌ Invalid coupon code: " + code);
+            System.out.println("Invalid coupon code: " + code);
             return cartTotal;
         }
         return d.applyDiscount(cartTotal);
